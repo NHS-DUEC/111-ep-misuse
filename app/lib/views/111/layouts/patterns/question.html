@@ -72,6 +72,9 @@
       {% endif %}
     {% endblock %}
 
+    {# block for content after the button #}
+    {% block button_append %}{% endblock %}
+
     {% set redirectValue = page.redirectTo | default(_sublayout.redirectTo | default(false)) %}
 
     {% if redirectValue %}

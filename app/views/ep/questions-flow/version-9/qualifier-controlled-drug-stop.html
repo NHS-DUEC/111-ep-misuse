@@ -1,0 +1,39 @@
+{% set page = {
+  title: 'Qualifier controlled drug positive',
+  startLink: {
+    url: 'qualifier-controlled-drug'
+  },
+  layout: {
+    back: false,
+    content_secondary: {
+      show: true
+    }
+  }
+} %}
+
+{% extends page.layout.file | d(layouts.base) %}
+
+{% block content_header %}
+    <h1>
+        <span data-test-id="heading-text">Where to get help</span>
+    </h1>
+{% endblock content_header %}
+
+{% block content_primary %}
+    <p>You cannot use this service for controlled drugs.</p>
+    <br>
+    <p>To get help contact:</p>
+    <ul>
+        <li>your GP surgery</li>
+        <li>call 111</li>
+    </ul>
+    <p>If your GP surgery and pharmacy are closed, call 111.</p>
+    <br>
+
+<div class="app-callout app-callout--info">
+  <p>If you feel unwell and need help <a href="#">check your symptoms</a> or <a href="#">call 111</a>.</p>
+</div>
+
+<a href="qualifier-controlled-drug" class="nhsuk-link">Change my previous answer</a>
+
+{% endblock %}

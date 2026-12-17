@@ -1,0 +1,36 @@
+{% set page = {
+  title: 'Home',
+  startLink: {
+    url: 'qualifier-repeat-prescription'
+  },
+  layout: {
+    back: false,
+    content_secondary: {
+      show: true
+    }
+  }
+} %}
+
+{% extends page.layout.file | d(layouts.base) %}
+
+{% block content_header %}
+    <h1>
+        <span data-test-id="heading-text">Before you start</span>
+    </h1>
+{% endblock content_header %}
+
+{% block content_primary %}
+    <p>We will ask you some questions to check if we can help.</p>
+    <br>
+    <p>You do not need to tell us which medicine you need.</p>
+    <br>
+    <p>If we can help, the service providing your medicine will check your prescription record</p>
+    <br>
+    {{
+      button({
+        href: page.startLink.url,
+        text: page.startLink.text | default('I understand')
+      })
+    }}
+
+{% endblock %}

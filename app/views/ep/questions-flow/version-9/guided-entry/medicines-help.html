@@ -1,0 +1,37 @@
+{% set page = {
+  title: 'What do you need help with today?',
+  redirectTo: '../ep-start',
+  caption: {
+    text: ''
+  },
+  question: {
+    radios: {
+      name: 'answers[journey]',
+      items: [
+        {
+          text: "I want to order a repeat prescription",
+          value: 'RepeatPrescription'
+        },
+        {
+          text: "I have run out of medicine and need an emergency supply",
+          value: 'EmergencyPrescription'
+        },
+        {
+          text: "I need a prescription for a new problem",
+          value: 'NewPrescription'
+        },
+        {
+          text: "I need advice about a medicine",
+          value: 'MedicineInformation'
+        }
+      ]
+    }
+  }
+} %}
+
+{% extends layouts.radios %}
+
+
+
+
+

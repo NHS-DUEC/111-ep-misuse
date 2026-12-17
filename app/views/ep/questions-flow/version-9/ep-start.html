@@ -1,0 +1,40 @@
+{% set page = {
+  title: 'Home',
+  startLink: {
+    url: 'module-zero'
+  },
+  layout: {
+    back: true,
+    content_secondary: {
+      show: true
+    }
+  }
+} %}
+
+{% extends page.layout.file | d(layouts.base) %}
+
+{% block content_header %}
+    <h1>
+        <span class="nhsuk-caption-l">111 online</span>
+        <span data-test-id="heading-text">Emergency prescriptions</span>
+    </h1>
+{% endblock content_header %}
+
+{% block content_primary %}
+
+    <p class="nhsuk-body-l">Request a limited amount of regularly prescribed medicine that you have completely run out of.</p>
+    <p>NHS prescription charges apply for this service, unless you get free prescriptions.</p>
+  
+
+    {{
+      button({
+        href: page.startLink.url,
+        text: page.startLink.text | default('Start now')
+      })
+    }}
+
+  <p>
+    <a href="#">Other ways to contact 111 if you have a hearing problem or need help in other languages</a>
+  </p>
+
+{% endblock %}
