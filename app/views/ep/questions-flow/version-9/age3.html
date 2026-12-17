@@ -1,0 +1,31 @@
+{% set page = {
+  title: 'What is ' + ('your' | togglePOV(isFirstPerson)) + ' age?',
+  layout: {
+    file: layouts.question
+  },
+  redirectTo: './sex-at-birth'
+} %}
+
+{% extends page.layout.file | default(layouts.textinput) %}
+
+{% block question_body %}
+
+  {{
+    input({
+      name: "answers[age]",
+      value: data.answers.age,
+      classes: 'nhsuk-input--width-3',
+     label: {
+        isPageHeading: true
+      }
+    })
+  }}
+
+<hr class="app-section-break">
+
+
+
+{% endblock question_body %}
+
+
+

@@ -1,0 +1,86 @@
+{% set page = {
+  title: 'Select a pharmacy',
+  layout: {
+    back: true,
+    content_secondary: {
+      show: true
+    }
+  },
+  redirectTo: 'name'
+} %}
+
+{% extends page.layout.file | d(layouts.base) %}
+
+{% block content_header %}
+  <h1><span>Select a pharmacy</span></h1>
+{% endblock content_header %}
+
+{% block content_primary %}
+
+  <p>The services here can provide an emergency supply in time for your next dose. Your usual pharmacy might not be listed.</p>
+
+  <form method="post" action="#">
+
+    <fieldset class="nhsuk-fieldset nhsuk-u-margin-bottom-4">
+
+      <p>We found 2 pharmacies available near {{ data.answers.location.current.postcode | default('LE5 2EA.') }}</p>
+
+      <button type="submit" name="answers[pharmacy]" value="highstreet" class="pharmacy-card-i">
+        <div class="pharmacy-details-i">
+          <h2 class="nhsuk-card__heading nhsuk-heading-s">
+            Asha Pharmacy
+          </h2>
+          <p>
+            3 The parkway<br>
+            Leicester<br>
+            LE5 2BB
+          </p>
+          <p>0.3 miles away</p>
+          <p>Closes soon: 1:00pm</p>
+          
+          <p style="margin-bottom:0px;">Open today: 9:00am to 6:30pm</p>
+        </div>
+        <div class="select-panel-i">
+          <div class="app-button--link app-option-list__button">
+            <p>Choose this pharmacy</p>
+          </div>
+          <svg class="nhsuk-icon nhsuk-icon__chevron-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="34" width="34" fill="#4c6272">
+            <path d="M15.5 12a1 1 0 0 1-.29.71l-5 5a1 1 0 0 1-1.42-1.42l4.3-4.29-4.3-4.29a1 1 0 0 1 1.42-1.42l5 5a1 1 0 0 1 .29.71z"></path>
+          </svg>
+        </div>
+      </button>
+
+      <button type="submit" name="answers[pharmacy]" value="dsp" class="pharmacy-card-i">
+        <div class="pharmacy-details-i">
+          <h2 class="nhsuk-card__heading nhsuk-heading-s">
+            Boots Pharmacy
+          </h2>
+          <p>
+            212 Uppingham Road<br>
+            Leicester<br>
+            LE5 0QG
+          </p>
+
+          <p>0.7 miles away</p>
+
+          <p>Open again: 9:00am to 6:30pm</p>
+          
+        </div>
+        <div class="select-panel-i">
+          <div class="app-button--link app-option-list__button">
+            <p>Choose this pharmacy</p>
+          </div>
+          <svg class="nhsuk-icon nhsuk-icon__chevron-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="34" width="34" fill="#4c6272">
+            <path d="M15.5 12a1 1 0 0 1-.29.71l-5 5a1 1 0 0 1-1.42-1.42l4.3-4.29-4.3-4.29a1 1 0 0 1 1.42-1.42l5 5a1 1 0 0 1 .29.71z"></path>
+          </svg>
+        </div>
+      </button>
+
+    </fieldset>
+
+
+    <input type="hidden" name="redirectTo" value="{{ page.redirectTo }}">
+
+  </form>
+
+{% endblock %}
